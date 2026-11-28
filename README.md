@@ -36,19 +36,7 @@ HIDEX Mag V0.1 采用**双 MCU + 独立 EEPROM + 硬件 UART MUX**：
 - **EEPROM**（AT24C128C，16 KiB）：保存结构化硬件描述。业务 MCU 整片擦除，身份信息也不会丢。
 - **UART MUX**（SN74LVC2G157）：在管理通道与业务通道之间二选一，业务数据直连 CH340，**不经过管理 MCU 转发**。
 
-```mermaid
-flowchart LR
-    PC["电脑 / AI Agent"] -->|"USB"| CH340["CH340 线束"]
-    CH340 -->|"TX 广播"| MGMT["管理 MCU<br/>STM32G030"]
-    CH340 -->|"TX 广播"| BIZ["业务 MCU<br/>STM32F103"]
-    MGMT -->|"TX"| MUX["UART MUX<br/>SN74LVC2G157"]
-    BIZ -->|"TX"| MUX
-    MUX -->|"RX"| CH340
-    MGMT -. "GPIO SEL" .-> MUX
-    MGMT -->|"I²C"| EEPROM[("AT24C128<br/>硬件自描述")]
-    MGMT -->|"BOOT0 / NRST"| BIZ
-    BIZ -->|"SPI"| SENSOR["磁场传感器<br/>单点 / 3×3 阵列"]
-```
+![HIDEX Mag 系统架构](docs/图片/架构图.svg)
 
 串口工作方式：
 
